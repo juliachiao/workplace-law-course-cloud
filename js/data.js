@@ -107,7 +107,7 @@ const Data = (function () {
       bullying:  { url: 'https://youtu.be/s2jhJCXkCTk', title: '職場霸凌預防舉措教材' },
       osh:       { url: 'https://youtu.be/MjhhoNG-nBk', title: '職業安全衛生教材' },
       ai_policy: { url: 'https://youtu.be/DJkC9ct782Q', title: 'AI人工智慧使用方法教材' },
-      harassment:{ url: 'https://youtu.be/cP1091-IiqI', title: '職場性騷擾防治教材' }
+      harassment:{ url: 'https://youtu.be/sYG3QXFNHJg', title: '職場性騷擾防治教材' }
     };
 
     const storedVersion = get(KEYS.CONFIG_VERSION, 0);
