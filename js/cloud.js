@@ -217,16 +217,16 @@ const Cloud = (function () {
   function setBusy(b) { document.querySelectorAll('.cloud-btn').forEach(x => { x.disabled = b || !isReady(); x.classList.toggle('busy', b); }); }
   function bindLoginButtons() {
     const g = document.getElementById('cloud-google'), m = document.getElementById('cloud-ms');
-    if (!g || !m) return;
+    if (!g) return;
     // 還沒設定 Microsoft 365 登入時，先把按鈕藏起來（firebase-config.js 的 ENABLE_MICROSOFT）
-    if (window.ENABLE_MICROSOFT === false) m.style.display = 'none';
+    if (m && window.ENABLE_MICROSOFT === false) m.style.display = 'none';
     if (!isReady()) {
-      [g, m].forEach(b => { b.disabled = true; b.title = '雲端登入尚未設定（請參考 SETUP.md）'; });
+      [g, m].filter(Boolean).forEach(b => { b.disabled = true; b.title = '雲端登入尚未設定（請參考 SETUP.md）'; });
       const note = document.getElementById('cloud-note'); if (note) note.textContent = '⚙️ 雲端登入尚未設定，目前請使用下方示範帳號登入';
       return;
     }
     g.onclick = () => signIn('google');
-    m.onclick = () => signIn('microsoft');
+    if (m) m.onclick = () => signIn('microsoft');
     // 整頁跳轉登入回來之後
     auth.getRedirectResult().then(res => {
       if (res && res.user) {
